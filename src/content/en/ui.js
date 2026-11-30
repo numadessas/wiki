@@ -28,7 +28,6 @@ export const en = {
     communities: 'NFT Communities',
     platforms: 'Platforms',
     communication: 'Communication',
-    marketing: 'Marketing',
     references: 'References',
   },
   home: {

@@ -15,7 +15,6 @@ const meta = {
   communities:            { color: 'green',  img: 'emoji-2.webp' },
   platforms:              { color: 'orange', img: 'laptop.webp' },
   communication:          { color: 'purple', img: 'web2-phone.webp',  fit: 'cover' },
-  marketing:              { color: 'green',  img: 'grafico.webp' },
   about:                  { color: 'orange', img: 'numa-busto.webp' },
   references:             { color: 'purple', img: 'quadro.webp' },
 }

@@ -15,7 +15,7 @@ It's designed to feel like an **artist-researcher's knowledge space**: editorial
 
 ## Features
 
-- **11 wiki sections** covering Blockchain, Web3, NFTs, Security, Communities, Marketing, and more
+- **10 wiki sections** covering Blockchain, Web3, NFTs, Security, Communities, and more
 - **17 glossary terms** with expandable accordion + copy-to-clipboard
 - **Full-text search** (local, keyboard-navigable, `⌘K` shortcut)
 - **Dark mode + Light mode** with localStorage persistence

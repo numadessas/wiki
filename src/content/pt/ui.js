@@ -28,7 +28,6 @@ export const pt = {
     communities: 'Comunidades NFT',
     platforms: 'Plataformas',
     communication: 'Plataformas de Comunicação',
-    marketing: 'Marketing',
     references: 'Referências',
   },
   home: {
