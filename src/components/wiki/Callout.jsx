@@ -2,17 +2,17 @@ import { useLanguage } from '../../utils/LanguageContext.jsx'
 
 const variants = {
   info: {
-    icon: '◉',
+    icon: 'info',
     className: 'callout-info',
     titleKey: 'info',
   },
   concept: {
-    icon: '◈',
+    icon: 'concept',
     className: 'callout-concept',
     titleKey: 'concept',
   },
   warning: {
-    icon: '⚠',
+    icon: 'warning',
     className: 'callout-warning',
     titleKey: 'warning',
   },
@@ -24,7 +24,7 @@ export default function Callout({ type = 'info', title, children }) {
 
   return (
     <div className={`callout ${v.className}`}>
-      <span className="callout-icon">{v.icon}</span>
+      <span className="callout-icon"><img src={`/wiki/images/comic/icon-${v.icon}.svg`} alt="" /></span>
       <div>
         <p className="callout-title">
           {title || t.callout[v.titleKey]}

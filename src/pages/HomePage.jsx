@@ -52,7 +52,7 @@ export default function HomePage() {
             transition: 'opacity 0.6s ease, transform 0.6s ease',
           }}
         >
-          <div style={{ minWidth: 0, containerType: 'inline-size' }}>
+          <div className="comic-page" style={{ minWidth: 0, containerType: 'inline-size', padding: 'clamp(1.25rem, 3vw, 2.25rem)', background: 'var(--card)' }}>
             {/* Eyebrow */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
               <span className="chip chip--green">● {isPt ? 'Wiki educativa' : 'Educational wiki'}</span>
@@ -66,7 +66,7 @@ export default function HomePage() {
             </div>
 
             {/* Title */}
-            <h1 className="banner" style={{
+            <h1 className="banner banner--pop" style={{
               fontSize: isPt ? 'min(4.6rem, 7.8cqi)' : 'min(4.8rem, 10.4cqi)',
               color: 'var(--ink)',
               marginBottom: '1.75rem',
@@ -156,15 +156,15 @@ export default function HomePage() {
       {/* Index header + tags */}
       <section style={{ padding: `clamp(3rem, 7vh, 4.5rem) ${pad} 1.5rem`, maxWidth: '1280px', margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-          <div>
-            <p className="label" style={{ color: 'var(--orange)', fontWeight: 700, marginBottom: '0.5rem' }}>
+          <div className="caption-box" style={{ transform: 'rotate(-1.2deg)' }}>
+            <p className="label" style={{ color: 'var(--orange)', fontWeight: 700, marginBottom: '0.35rem' }}>
               {isPt ? 'Índice enciclopédico' : 'Encyclopedic index'}
             </p>
             <h2 className="banner" style={{ fontSize: 'clamp(1.6rem, 3.6vw, 2.6rem)', color: 'var(--ink)' }}>
               {isPt ? 'Verbetes' : 'Entries'}
             </h2>
           </div>
-          <p className="label" style={{ color: 'var(--gray-500)' }}>
+          <p className="chip" style={{ fontSize: '0.7rem' }}>
             {String(filtered.length).padStart(2, '0')} / {String(sections.length).padStart(2, '0')}
           </p>
         </div>
@@ -239,8 +239,8 @@ export default function HomePage() {
       {/* Footer quote */}
       <footer style={{ background: 'var(--orange)', borderTop: 'var(--line)', color: '#0a0a0a', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: `clamp(3rem, 8vh, 5rem) ${pad}`, position: 'relative' }}>
-          <img src={stickers.bitcoin} alt="" aria-hidden="true" className="sticker hidden md:block"
-            style={{ width: '120px', right: '2%', top: '18%', borderRadius: '50%', border: '1.5px solid #0a0a0a', '--r': '8deg' }} />
+          <img src={stickers.megaphone} alt="" aria-hidden="true" className="sticker hidden md:block"
+            style={{ width: '150px', right: '2%', top: '16%', '--r': '-6deg' }} />
           <blockquote className="banner" style={{ fontSize: 'clamp(1.2rem, 3.2vw, 2.3rem)', lineHeight: 1.15, maxWidth: '820px' }}>
             {isPt
               ? <>Computadores avançam<br />Artistas pegam carona<br />Cientistas criam o novo<br />Artistas levam a fama</>
@@ -261,34 +261,31 @@ export default function HomePage() {
 
 function HeroArt({ isPt }) {
   return (
-    <div style={{ position: 'relative', minHeight: 'clamp(340px, 42vw, 480px)' }} aria-hidden="true">
-      {/* Back card */}
-      <div className="nw-card" style={{
-        position: 'absolute', inset: '8% 6% 4% 10%',
-        background: 'var(--green)', transform: 'rotate(4deg)',
-      }} />
-      {/* Main card */}
-      <div className="nw-card stripes" style={{
-        position: 'absolute', inset: '4% 10% 8% 4%',
-        background: 'var(--purple)', overflow: 'hidden',
-        display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
-      }}>
-        <div style={{
-          position: 'absolute', width: '70%', aspectRatio: '1', borderRadius: '50%',
-          background: 'var(--orange)', border: '1.5px solid #0a0a0a', top: '14%', left: '15%',
-        }} />
-        <img src={stickers.busto} alt="" style={{ position: 'relative', width: '72%', maxWidth: '360px', display: 'block' }} />
-        <span className="chip" style={{ position: 'absolute', top: '1rem', left: '1rem', background: '#fffdf7', color: '#0a0a0a', borderColor: '#0a0a0a' }}>
+    <div className="hero-comic" aria-hidden="true">
+      {/* Panel 1 — big: avatar on sun-burst */}
+      <div className="comic-panel bg-orange rays hero-comic__main">
+        <img src={stickers.avatar} alt="" className="hero-comic__avatar" />
+        <span className="chip" style={{ position: 'absolute', top: '0.9rem', left: '0.9rem', background: '#fffdf7', color: '#0a0a0a', borderColor: '#0a0a0a' }}>
           NW · {isPt ? 'verbete 00' : 'entry 00'}
         </span>
+        <div className="bubble hero-comic__bubble">
+          {isPt ? <>Bora entender<br />a web3?</> : <>Let's figure out<br />web3?</>}
+        </div>
+      </div>
+      {/* Panel 2 — book of knowledge */}
+      <div className="comic-panel tint-green stripes hero-comic__side">
+        <img src={stickers.book} alt="" style={{ width: '78%' }} />
+      </div>
+      {/* Panel 3 — action */}
+      <div className="comic-panel bg-purple hero-comic__side hero-comic__action">
+        <img src={stickers.speed} alt="" className="hero-comic__speed" />
+        <img src={stickers.cursor} alt="" className="hero-comic__cursor" />
       </div>
 
-      <img src={stickers.pepe} alt="" className="sticker" style={{ width: '20%', right: '0%', top: '2%', '--r': '8deg', animationDelay: '-2s' }} />
-      <img src={stickers.shiba} alt="" className="sticker" style={{ width: '18%', right: '2%', bottom: '4%', '--r': '-6deg', animationDelay: '-4s' }} />
-      <img src={stickers.emoji} alt="" className="sticker" style={{ width: '16%', left: '2%', top: '0%', '--r': '-8deg', animationDelay: '-1s' }} />
-
-      <span className="chip chip--orange" style={{ position: 'absolute', right: '6%', top: '40%', transform: 'rotate(6deg)', fontSize: '0.7rem' }}>web3 ✦</span>
-      <span className="chip chip--green" style={{ position: 'absolute', left: '8%', bottom: '2%', transform: 'rotate(-5deg)', fontSize: '0.7rem' }}>NFT · blockchain</span>
+      <img src={stickers.burst} alt="" className="sticker" style={{ width: '22%', right: '-4%', top: '-6%', '--r': '12deg' }} />
+      <img src={stickers.bolt} alt="" className="sticker" style={{ width: '11%', left: '-4%', top: '38%', '--r': '-10deg', animationDelay: '-2s' }} />
+      <img src={stickers.sparkle} alt="" className="sticker" style={{ width: '10%', right: '36%', bottom: '-5%', animationDelay: '-4s' }} />
+      <img src={stickers.heart} alt="" className="sticker" style={{ width: '10%', left: '-3%', bottom: '-4%', '--r': '-8deg', animationDelay: '-1s' }} />
     </div>
   )
 }
@@ -305,9 +302,9 @@ function SectionCard({ section, meta, delay, mounted }) {
         transitionDelay: mounted ? '0ms' : `${delay}ms`,
       }}
     >
-      <div className={`index-card__art tint-${meta.color} stripes`}>
+      <div className={`index-card__art tint-${meta.color} rays`}>
         <span className={`chip chip--${meta.color} index-card__code`}>{meta.code}</span>
-        <img src={meta.src} alt="" loading="lazy" className={meta.fit === 'cover' ? 'cover' : ''} />
+        <img src={meta.src} alt="" loading="lazy" />
       </div>
 
       <div style={{ padding: '1.15rem 1.25rem 1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>

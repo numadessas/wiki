@@ -94,11 +94,13 @@ export default function WikiPage() {
       margin: '0 auto',
     }}>
       <article
+        className="comic-page"
         style={{
           flex: 1,
           minWidth: 0,
-          padding: 'clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3rem)',
-          maxWidth: '820px',
+          padding: 'clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem)',
+          margin: 'clamp(1rem, 3vw, 2rem) clamp(0.6rem, 2vw, 1.5rem) 3rem',
+          maxWidth: '840px',
           opacity: mounted ? 1 : 0,
           transform: mounted ? 'none' : 'translateY(12px)',
           transition: 'opacity 0.4s ease, transform 0.4s ease',
@@ -156,8 +158,8 @@ export default function WikiPage() {
               </button>
             </div>
           </div>
-          <div className={`entry-hero__art tint-${meta.color} stripes`}>
-            <img src={meta.src} alt="" className={meta.fit === 'cover' ? 'cover' : ''} />
+          <div className={`entry-hero__art bg-${meta.color}`}>
+            <img src={meta.src} alt="" />
           </div>
         </header>
 
@@ -197,8 +199,8 @@ export default function WikiPage() {
         }}
         className="xl:block"
       >
-        <TableOfContents content={section.content} />
-        <div style={{ marginTop: '2.5rem' }}>
+        <div className="comic-panel" style={{ padding: '1.1rem 1rem', marginBottom: '2rem' }}>
+          <TableOfContents content={section.content} />
           <RelatedArticles sections={related} />
         </div>
       </aside>
@@ -215,7 +217,7 @@ function PageLink({ section, meta, label, dir }) {
         width: '84px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
         borderRight: next ? 'none' : 'var(--line)', borderLeft: next ? 'var(--line)' : 'none',
       }}>
-        <img src={meta.src} alt="" style={{ width: '62%', maxHeight: '64px', objectFit: meta.fit === 'cover' ? 'cover' : 'contain', borderRadius: meta.fit === 'cover' ? '8px' : 0 }} />
+        <img src={meta.src} alt="" style={{ width: '70%', maxHeight: '64px', objectFit: 'contain' }} />
       </div>
       <div style={{ padding: '0.9rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: next ? 'flex-end' : 'flex-start', textAlign: next ? 'right' : 'left', flex: 1, minWidth: 0 }}>
         <span className="label" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.6rem', color: 'var(--gray-500)' }}>

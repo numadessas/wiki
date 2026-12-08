@@ -79,8 +79,8 @@ export default function Sidebar({ isOpen, persistent, onClose }) {
             overflow: 'hidden',
             boxShadow: '3px 3px 0 var(--ink)',
           }}>
-            <img src={stickers.busto} alt="" aria-hidden="true" style={{
-              position: 'absolute', right: '-14px', bottom: '-6px', width: '86px',
+            <img src={stickers.avatar} alt="" aria-hidden="true" style={{
+              position: 'absolute', right: '-10px', bottom: '-14px', width: '88px',
             }} />
             <p className="label" style={{ fontSize: '0.58rem', color: 'var(--gray-600)', lineHeight: 1.8, maxWidth: '150px', position: 'relative' }}>
               numawiki<br />

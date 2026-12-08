@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Sidebar from './Sidebar.jsx'
+import BlobBackground from './BlobBackground.jsx'
 
 export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -40,9 +41,11 @@ export default function Layout({ children }) {
       className="grain"
       style={{ minHeight: '100vh' }}
     >
+      <BlobBackground />
       <Header onMenuClick={() => setSidebarOpen(o => !o)} />
 
       <div
+        className="app-shell"
         style={{
           display: 'flex',
           paddingTop: 'var(--header-height)',

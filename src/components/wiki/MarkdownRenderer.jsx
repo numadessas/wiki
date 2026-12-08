@@ -3,6 +3,20 @@ import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { useState } from 'react'
 import { Copy, Check } from 'lucide-react'
+import NwFigure from './Figures.jsx'
+
+// Emoji used in content callouts → comic vector icons
+const EMOJI_ICON = {
+  '☁': 'cloud', '⚙': 'gear', '⚠': 'warning', '⛓': 'chain', '🔗': 'chain', '🌐': 'globe',
+  '💰': 'money', '📎': 'clip', '📡': 'antenna', '📦': 'box', '📱': 'phone', '🔑': 'key',
+  '🖥': 'platforms',
+}
+export function iconFor(text) {
+  const k = String(text || '').replace(/️/g, '').trim()
+  const name = EMOJI_ICON[k]
+  if (!name) return null
+  return `/wiki/images/comic/${name === 'platforms' ? 'platforms' : 'icon-' + name}.svg`
+}
 
 function slugify(text) {
   return String(text)
@@ -106,6 +120,16 @@ const components = {
     return <code className={className} {...props}>{children}</code>
   },
   blockquote: BlockquoteCallout,
+  div: ({ node, children, ...props }) => (
+    props['data-nw'] ? <NwFigure name={props['data-nw']} /> : <div {...props}>{children}</div>
+  ),
+  span: ({ node, children, ...props }) => {
+    if (props.className === 'callout-icon') {
+      const src = iconFor(Array.isArray(children) ? children.join('') : children)
+      if (src) return <span {...props}><img src={src} alt="" /></span>
+    }
+    return <span {...props}>{children}</span>
+  },
   a: ({ href, children }) => (
     <a
       href={href}
@@ -120,11 +144,8 @@ const components = {
       <img
         src={src}
         alt={alt}
-        style={{
-          width: '100%',
-          borderRadius: '12px',
-          border: '1px solid var(--gray-200)',
-        }}
+        className="comic-img"
+        style={{ width: '100%' }}
       />
       {alt && (
         <figcaption style={{
@@ -142,11 +163,7 @@ const components = {
     </figure>
   ),
   hr: () => (
-    <hr style={{
-      border: 'none',
-      borderTop: '1px solid var(--gray-200)',
-      margin: '2.5rem 0',
-    }} />
+    <hr className="comic-hr" />
   ),
 }
 

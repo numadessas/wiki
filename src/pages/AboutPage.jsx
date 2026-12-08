@@ -1,9 +1,9 @@
 import { useLanguage } from '../utils/LanguageContext.jsx'
 import Breadcrumb from '../components/ui/Breadcrumb.jsx'
 
-const imgStyle = { width: '100%', borderRadius: '10px', border: '1px solid var(--gray-200)', display: 'block' }
+const imgStyle = { width: '100%', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', display: 'block' }
 const captionStyle = { fontFamily: 'Space Mono, monospace', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gray-400)', marginTop: '0.5rem', textAlign: 'center' }
-const imgSmallStyle = { width: '200px', height: '200px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--gray-200)', flexShrink: 0 }
+const imgSmallStyle = { width: '200px', height: '200px', objectFit: 'cover', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', flexShrink: 0 }
 
 export default function AboutPage() {
   const { lang } = useLanguage()
@@ -11,7 +11,7 @@ export default function AboutPage() {
 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-      <article style={{ flex: 1, minWidth: 0, padding: 'clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3rem)', maxWidth: '760px' }}>
+      <article className="comic-page" style={{ flex: 1, minWidth: 0, padding: 'clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem)', margin: 'clamp(1rem, 3vw, 2rem) clamp(0.6rem, 2vw, 1.5rem) 3rem', maxWidth: '780px' }}>
 
         <Breadcrumb items={[{ label: 'numawiki', href: '/' }, { label: isPt ? 'Sobre o Projeto' : 'About the Project' }]} />
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
         <Divider />
 
         {/* Numa card */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1.25rem 1.5rem', borderRadius: '14px', border: '1px solid var(--gray-200)', marginBottom: '2rem', background: 'var(--gray-50)', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1.25rem 1.5rem', borderRadius: '14px', border: 'var(--line)', boxShadow: 'var(--shadow)', marginBottom: '2rem', background: 'var(--gray-50)', flexWrap: 'wrap' }}>
           <img src="https://numadessas.com.br/assets/img/android-chrome-512x512.png" alt="Numa" style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: '180px' }}>
             <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontWeight: 700, fontSize: '1rem', textTransform: 'uppercase', color: 'var(--gray-900)', marginBottom: '0.25rem' }}>Numa</p>
@@ -51,7 +51,7 @@ export default function AboutPage() {
         <SectionTitle>{isPt ? 'A Origem do Nome' : 'The Origin of the Name'}</SectionTitle>
         <Body>{isPt ? <>Este projeto nasceu com o nome <strong>Computadores Fazem Arte</strong> — uma referência à música homônima, composta por <strong>Fred Zero Quatro</strong> e interpretada com <strong>Chico Science e Nação Zumbi</strong>.</> : <>This project was born under the name <strong>Computadores Fazem Arte</strong> — a reference to the song of the same name, written by <strong>Fred Zero Quatro</strong> and performed with <strong>Chico Science e Nação Zumbi</strong>.</>}</Body>
 
-        <blockquote style={{ borderLeft: '3px solid var(--orange)', padding: '1rem 1.5rem', margin: '1.5rem 0', background: 'var(--gray-50)', borderRadius: '0 8px 8px 0', fontFamily: 'DM Sans, sans-serif', fontStyle: 'italic', color: 'var(--gray-600)', lineHeight: 1.8 }}>
+        <blockquote style={{ borderLeft: '3px solid var(--orange)', padding: '1rem 1.5rem', margin: '1.5rem 0', background: 'var(--gray-50)', borderRadius: '0 8px 8px 0', border: 'var(--line)', borderLeft: '6px solid var(--orange)', boxShadow: 'var(--shadow)', fontFamily: 'DM Sans, sans-serif', fontStyle: 'italic', color: 'var(--gray-600)', lineHeight: 1.8 }}>
           "Computadores avançam<br/>Artistas pegam carona<br/>Cientistas criam o novo<br/>Artistas levam a fama"
           <footer style={{ marginTop: '0.5rem', fontFamily: 'Space Mono, monospace', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontStyle: 'normal', color: 'var(--orange)' }}>— Fred Zero Quatro</footer>
         </blockquote>
@@ -70,14 +70,14 @@ export default function AboutPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', margin: '1.25rem 0' }}>
           {[{ name: 'Milena Gomes', area: isPt ? 'Pedagogia' : 'Pedagogy', color: '#3b82f6' }, { name: 'Vitória Farias', area: 'Design', color: 'var(--purple)' }].map(r => (
-            <div key={r.name} style={{ padding: '1rem 1.25rem', borderRadius: '10px', border: '1px solid var(--gray-200)', borderLeft: `3px solid ${r.color}` }}>
+            <div key={r.name} style={{ padding: '1rem 1.25rem', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', borderLeft: `3px solid ${r.color}` }}>
               <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontWeight: 700, fontSize: '0.95rem', textTransform: 'uppercase', color: 'var(--gray-900)', marginBottom: '0.35rem' }}>{r.name}</p>
               <span style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: r.color, border: `1px solid ${r.color}`, padding: '0.1rem 0.45rem', borderRadius: '100px' }}>{r.area}</span>
             </div>
           ))}
         </div>
 
-        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid var(--gray-200)', background: 'var(--gray-50)', borderLeft: '3px solid var(--gray-400)' }}>
+        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: 'var(--line)', boxShadow: 'var(--shadow)', background: 'var(--gray-50)', borderLeft: '3px solid var(--gray-400)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
             <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontWeight: 700, fontSize: '0.95rem', textTransform: 'uppercase', color: 'var(--gray-900)' }}>Artur Couto</p>
             <span style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gray-400)', border: '1px solid var(--gray-300)', padding: '0.1rem 0.45rem', borderRadius: '100px' }}>{isPt ? 'Ciência da Computação' : 'Computer Science'}</span>
@@ -104,7 +104,7 @@ export default function AboutPage() {
             <Body>{isPt ? <>Uma formação intensiva foi realizada para alunos de Ciência da Computação da <strong>Universidade Federal de São João Del-Rei (UFSJ)</strong>, em Minas Gerais. O convite partiu do <strong>Professor Darlinton Carvalho</strong>, que conheceu Numa no WebMedia 2024 e trouxe o conteúdo como parte de um projeto de extensão que coordena na universidade.</> : <>An intensive training was held for Computer Science students at the <strong>Universidade Federal de São João Del-Rei (UFSJ)</strong>, in Minas Gerais. The invitation came from <strong>Professor Darlinton Carvalho</strong>, who met Numa at WebMedia 2024 and brought the content as part of an extension project he coordinates at the university.</>}</Body>
           </div>
           <figure style={{ margin: 0, flexShrink: 0 }}>
-            <img src="/wiki/images/ufsj-nft.jpg" alt="NFT UFSJ" style={{ width: '160px', height: '160px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--gray-200)', display: 'block' }} />
+            <img src="/wiki/images/ufsj-nft.jpg" alt="NFT UFSJ" style={{ width: '160px', height: '160px', objectFit: 'cover', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', display: 'block' }} />
             <figcaption style={{ ...captionStyle, maxWidth: '160px' }}>{isPt ? 'NFT dos participantes' : 'Participants NFT'}</figcaption>
           </figure>
         </div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
             <Body>{isPt ? <>Em 2025, a convite do <strong>Professor Leonardo Castillo</strong>, Numa ministrou a disciplina <em>Design para Web3</em> no curso de Design da UFPE.</> : <>In 2025, invited by <strong>Professor Leonardo Castillo</strong>, Numa taught the course <em>Design para Web3</em> within the Design undergraduate program at UFPE.</>}</Body>
           </div>
           <figure style={{ margin: 0, flexShrink: 0 }}>
-            <img src="/wiki/images/ufpe-web3.jpg" alt="Turma Design Web3 UFPE" style={{ width: '200px', height: '150px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--gray-200)', display: 'block' }} />
+            <img src="/wiki/images/ufpe-web3.jpg" alt="Turma Design Web3 UFPE" style={{ width: '200px', height: '150px', objectFit: 'cover', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', display: 'block' }} />
             <figcaption style={{ ...captionStyle, maxWidth: '200px' }}>{isPt ? 'Visita ao Centro Histórico do Recife' : 'Visit to the Historic Center of Recife'}</figcaption>
           </figure>
         </div>
@@ -128,7 +128,7 @@ export default function AboutPage() {
         {/* Publications */}
         <SectionTitle>{isPt ? 'Publicações' : 'Publications'}</SectionTitle>
 
-        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid var(--gray-200)', marginBottom: '0.75rem' }}>
+        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: 'var(--line)', boxShadow: 'var(--shadow)', marginBottom: '0.75rem' }}>
           <p style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--orange)', marginBottom: '0.5rem' }}>WebMedia 2024 — UFJF</p>
           <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontWeight: 600, fontSize: '0.95rem', color: 'var(--gray-900)', marginBottom: '0.75rem', lineHeight: 1.3 }}>
             {isPt ? 'Material didático sobre Blockchain, Web3 e NFTs para comunidades de arte digital' : 'Educational material on Blockchain, Web3, and NFTs for digital art communities'}
@@ -138,7 +138,7 @@ export default function AboutPage() {
           </a>
         </div>
 
-        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid var(--gray-200)', marginBottom: '1.25rem' }}>
+        <div style={{ padding: '1.25rem 1.5rem', borderRadius: '12px', border: 'var(--line)', boxShadow: 'var(--shadow)', marginBottom: '1.25rem' }}>
           <p style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--orange)', marginBottom: '0.5rem' }}>IMX Workshop 2024</p>
           <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontWeight: 600, fontSize: '0.95rem', color: 'var(--gray-900)', marginBottom: '0.75rem', lineHeight: 1.3 }}>
             Art and XR: Experiences With 3D Scanning and NFTs in Web 3.0 Education
@@ -151,11 +151,11 @@ export default function AboutPage() {
         {/* Publication photos side by side */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '0.5rem' }}>
           <figure style={{ margin: 0 }}>
-            <img src="/wiki/images/webmedia-minicurso.jpg" alt="WebMedia 2024" style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--gray-200)', display: 'block' }} />
+            <img src="/wiki/images/webmedia-minicurso.jpg" alt="WebMedia 2024" style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', display: 'block' }} />
             <figcaption style={captionStyle}>{isPt ? 'Minicurso — WebMedia 2024' : 'Mini-course — WebMedia 2024'}</figcaption>
           </figure>
           <figure style={{ margin: 0 }}>
-            <img src="/wiki/images/imx-apresentacao.jpg" alt="IMX 2024" style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--gray-200)', display: 'block' }} />
+            <img src="/wiki/images/imx-apresentacao.jpg" alt="IMX 2024" style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: '10px', border: 'var(--line)', boxShadow: 'var(--shadow)', display: 'block' }} />
             <figcaption style={captionStyle}>{isPt ? 'Apresentação — IMX Workshop 2024' : 'Presentation — IMX Workshop 2024'}</figcaption>
           </figure>
         </div>
@@ -187,5 +187,5 @@ function Body({ children }) {
 }
 
 function Divider() {
-  return <div style={{ height: '1px', background: 'var(--gray-200)', margin: '2.5rem 0' }} />
+  return <div style={{ height: '2.5px', background: 'var(--ink)', opacity: 0.85, margin: '2.5rem 0' }} />
 }

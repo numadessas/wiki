@@ -34,7 +34,7 @@ export default function RelatedArticles({ sections }) {
               style={{ background: 'var(--card)', borderColor: 'var(--gray-300)', padding: '0.5rem' }}
             >
               <span className={`tint-${m.color}`} style={{ width: '38px', height: '38px', borderRadius: '8px', border: 'var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
-                <img src={m.src} alt="" style={m.fit === 'cover' ? { width: '100%', height: '100%', objectFit: 'cover' } : { width: '70%', height: '70%', objectFit: 'contain' }} />
+                <img src={m.src} alt="" style={{ width: '78%', height: '78%', objectFit: 'contain' }} />
               </span>
               <span style={{ minWidth: 0, flex: 1 }}>
                 <span className="side-link__code" style={{ display: 'block', width: 'auto' }}>{m.code}</span>

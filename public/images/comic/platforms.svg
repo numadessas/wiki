@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+<rect x="38" y="40" width="124" height="92" rx="10" fill="#fffdf7" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="50" y="52" width="100" height="68" rx="4" fill="#734578" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="58" y="60" width="38" height="52" rx="4" fill="#ee6f22" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="104" y="60" width="38" height="22" rx="4" fill="#93FF78" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="104" y="90" width="38" height="22" rx="4" fill="#fffdf7" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77" cy="80" r="8" fill="#fffdf7" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20 132H180L190 152Q190 158 184 158H16Q10 158 10 152Z" fill="#ee6f22" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 132V138H116V132" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M176 18Q176 30 188 30Q176 30 176 42Q176 30 164 30Q176 30 176 18Z" fill="#93FF78" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 42Q22 50 30 50Q22 50 22 58Q22 50 14 50Q22 50 22 42Z" fill="#ee6f22" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
