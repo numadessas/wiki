@@ -180,22 +180,48 @@ art.references = svg(`
 <rect x="52" y="78" width="12" height="32" fill="${O}" ${s(4)}/><path d="M140 78V122L148 114L156 122V78" fill="${P}" ${s(4)}/></g>
 ${sparkle(100, 36, 14, C)}${sparkle(150, 44, 8, O)}${sparkle(50, 46, 8, G)}`)
 
+// Numa avatar — vectorised from pfp2026.png (hair & eyes are the signature)
+const HAIR = '#3b2252'
+const DG = '#4fcf4f'
+const eye = `<g>
+<clipPath id="EYEID"><path d="M48 110C53 92 82 89 93 110C86 128 56 130 48 110Z"/></clipPath>
+<path d="M48 110C53 92 82 89 93 110C86 128 56 130 48 110Z" fill="${W}"/>
+<g clip-path="url(#EYEID)"><circle cx="71" cy="108" r="16.5" fill="${HAIR}"/></g>
+<circle cx="76" cy="101" r="5" fill="${W}"/><circle cx="64.5" cy="101.5" r="2.4" fill="${W}"/>
+<path d="M48 110C56 130 86 128 93 110" ${s(3)}/>
+<path d="M44 108C51 87 84 85 95 108" ${s(6)}/>
+<path d="M47 99L42 96M53 93L50 88M60 90L59 85" ${s(3.5)}/>
+<path d="M56 125L55 130M64 127L64 132" ${s(3)}/>
+</g>`
+const strand = `<path d="M52 138C47 150 58 156 54 166C52 172 58 175 63 170" stroke="${K}" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M52 138C47 150 58 156 54 166C52 172 58 175 63 170" stroke="${HAIR}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`
+const swirl = `<path d="M56 121C47 124 48 141 59 141C66 141 68 132 61 130C57 129 56 135 60 135" stroke="${HAIR}" stroke-width="4" stroke-linecap="round" fill="none"/>`
+const ear = `<path d="M44 84L19 72C21 98 32 116 46 127Z" fill="${G}" ${s(4)}/><path d="M40 92L27 81C29 98 35 108 42 115Z" fill="${DG}"/>`
+const mirror = x => `<g transform="translate(200 0) scale(-1 1)">${x}</g>`
+
 art.about = svg(`
-<path d="M44 124Q34 38 100 28Q166 38 156 124L162 182L132 176L130 124H70L68 176L38 182Z" fill="${K}" ${s()}/>
-<path d="M36 200Q42 162 100 162Q158 162 164 200Z" fill="${G}" ${s()}/>
-<rect x="84" y="136" width="32" height="32" fill="${G}" ${s()}/>
-<path d="M62 94Q32 86 16 60Q36 106 64 120Z" fill="${G}" ${s()}/>
-<path d="M138 94Q168 86 184 60Q164 106 136 120Z" fill="${G}" ${s()}/>
-<ellipse cx="100" cy="100" rx="42" ry="50" fill="${G}" ${s()}/>
-<path d="M58 94Q54 44 100 40Q146 44 142 94Q132 70 118 66Q108 76 100 66Q92 76 82 66Q68 70 58 94Z" fill="${K}" ${s(4)}/>
-<circle cx="100" cy="80" r="3" fill="${P}"/><circle cx="92" cy="86" r="2.5" fill="${P}"/><circle cx="108" cy="86" r="2.5" fill="${P}"/>
-<ellipse cx="82" cy="104" rx="13" ry="11" fill="${C}"/><circle cx="83" cy="105" r="8" fill="${K}"/><circle cx="86" cy="101" r="3" fill="${W}"/>
-<ellipse cx="118" cy="104" rx="13" ry="11" fill="${C}"/><circle cx="117" cy="105" r="8" fill="${K}"/><circle cx="120" cy="101" r="3" fill="${W}"/>
-<path d="M66 101Q82 88 98 99M102 99Q118 88 134 101" ${s(6)}/>
-<path d="M97 119Q100 123 103 119" ${s(3)}/>
-<path d="M85 132Q100 123 115 132Q100 145 85 132Z" fill="${P}" ${s(3.5)}/><path d="M88 132H112" ${s(2.5)}/>
-<circle cx="70" cy="122" r="6" fill="${O}" opacity=".55"/><circle cx="130" cy="122" r="6" fill="${O}" opacity=".55"/>
-${sparkle(178, 30, 10, O)}`)
+${ear}${mirror(ear)}
+<path d="M38 150C34 120 33 86 39 66L35 55L46 58C56 39 75 29 92 28L89 21L100 26L109 20L108 28C126 30 144 40 154 58L165 55L161 66C167 86 166 120 162 150C161 158 166 163 170 168C161 169 154 162 152 154L148 140H52L48 154C46 162 39 169 30 168C34 163 39 158 38 150Z" fill="${HAIR}" ${s(4)}/>
+<path d="M20 200Q28 180 76 177H124Q172 180 180 200Z" fill="${G}" ${s(4)}/>
+<path d="M80 150V180H120V150Z" fill="${G}" ${s(4)}/>
+<path d="M74 189Q100 196 126 189" stroke="${DG}" stroke-width="3" stroke-linecap="round" fill="none"/>
+${strand}${mirror(strand)}
+<path d="M50 76H150C154 100 152 120 146 134C136 154 119 164 100 164C81 164 64 154 54 134C48 120 46 100 50 76Z" fill="${G}" ${s(4)}/>
+<path d="M78 161Q100 172 122 161V167Q100 177 78 167Z" fill="${DG}"/>
+<path d="M50 82C70 76 130 76 150 82V88C130 81 70 81 50 88Z" fill="${DG}"/>
+<path d="M46 88V60C59 42 79 35 100 35C121 35 141 42 154 60V88C141 76 124 71 100 71C76 71 59 76 46 88Z" fill="${HAIR}"/>
+<path d="M47 87C59 76 76 71 100 71C124 71 141 76 153 87" ${s(4)}/>
+<path d="M66 72L68 79L71 72M129 72L132 79L134 72" fill="${HAIR}" stroke="${HAIR}" stroke-width="1.5" stroke-linejoin="round"/>
+${swirl}${mirror(swirl)}
+<circle cx="57" cy="87" r="1.6" fill="${DG}"/><circle cx="61" cy="85.5" r="1.8" fill="${DG}"/><circle cx="65.5" cy="85.5" r="1.4" fill="${DG}"/>
+<circle cx="143" cy="87" r="1.6" fill="${DG}"/><circle cx="139" cy="85.5" r="1.8" fill="${DG}"/><circle cx="134.5" cy="85.5" r="1.4" fill="${DG}"/>
+<circle cx="90" cy="86" r="3.4" fill="${P}"/><circle cx="110" cy="86" r="3.4" fill="${P}"/>
+${eye.replace(/EYEID/g, 'eyeL')}${mirror(eye.replace(/EYEID/g, 'eyeR'))}
+<ellipse cx="70" cy="133" rx="7" ry="4" fill="${O}" opacity=".45"/><ellipse cx="130" cy="133" rx="7" ry="4" fill="${O}" opacity=".45"/>
+<path d="M95 131Q100 134 105 131" stroke="${DG}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M83 141Q87 144 90 142Q95 137 100 140.5Q105 137 110 142Q113 144 117 141Q112 153 100 153Q88 153 83 141Z" fill="${P}" ${s(2.5)}/>
+<circle cx="96.5" cy="157" r="1.3" fill="${DG}"/><circle cx="100" cy="158" r="1.6" fill="${DG}"/><circle cx="103.5" cy="157" r="1.3" fill="${DG}"/>
+${sparkle(180, 30, 10, O)}`)
 
 art.envelope = svg(`
 <path d="M8 96H40M14 116H44M20 136H46" ${s(4)}/>
@@ -205,7 +231,7 @@ ${coin(150, 60, 24, O)}
 <circle cx="115" cy="136" r="12" fill="${P}" ${s(4)}/>
 ${sparkle(40, 50, 10, G)}`)
 
-art.fallback =svg(`${sparkle(100, 100, 70, G, 6)}${sparkle(160, 40, 18, O)}${sparkle(40, 160, 14, C)}`)
+art.fallback = svg(`${sparkle(100, 100, 70, G, 6)}${sparkle(160, 40, 18, O)}${sparkle(40, 160, 14, C)}`)
 
 // ─── Stickers / decoration ───────────────────────────────────────────────────
 art.sparkle = svg(sparkle(50, 50, 44, G, 5), 100, 100)
