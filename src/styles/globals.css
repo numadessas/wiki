@@ -536,3 +536,14 @@ h1, h2, h3, h4, h5, h6 {
 .comic-panel.tint-purple { background-color: var(--purple-tint); }
 .comic-panel.tint-green  { background-color: var(--green-tint); }
 .wiki-content img.emoji-icon { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.35em; margin-right: 0.15em; border: none !important; box-shadow: none !important; }
+
+/* Top bar — always black, light content (local token override) */
+.topbar, .dark .topbar {
+  --white: #0a0a0a;
+  --card: #0a0a0a;
+  --ink: #f3f1ea;
+  --gray-600: #b0aca3;
+  --line: 2.5px solid #f3f1ea;
+}
+.topbar .icon-btn:hover { background: var(--green); color: #0a0a0a; border-color: var(--green); }
+.topbar .top-link:hover { border-color: #f3f1ea; color: #f3f1ea; }

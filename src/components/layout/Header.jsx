@@ -28,7 +28,7 @@ export default function Header({ onMenuClick }) {
     <>
       <div className="reading-progress" style={{ width: `${progress}%` }} />
 
-      <header style={{
+      <header className="topbar" style={{
         height: 'var(--header-height)',
         background: 'var(--white)',
         borderBottom: 'var(--line)',
